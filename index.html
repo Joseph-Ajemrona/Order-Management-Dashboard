@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Management Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="dashboard-container">
+    <div class="sidebar-container">
+      <div class="logo-container">
+        <span class="material-symbols-outlined">shopping_bag</span>
+        <p>OrderFlow</p>
+      </div>
+
+      <div class="nav-links-container">
+        <div class="nav-item-container active" onclick="setActiveNav(this)">
+          <span class="material-symbols-outlined">dashboard</span>
+          <p>Dashboard</p>
+        </div>
+
+        <div class="nav-item-container" onclick="setActiveNav(this)">
+          <span class="material-symbols-outlined">inventory_2</span>
+          <p>Orders</p>
+        </div>
+
+        <div class="nav-item-container" onclick="setActiveNav(this)">
+          <span class="material-symbols-outlined">person</span>
+          <p>Customers</p>
+        </div>
+
+        <div class="nav-item-container" onclick="setActiveNav(this)">
+          <span class="material-symbols-outlined">settings</span>
+          <p>Settings</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content-container">
+      <div class="topbar-container">
+        <div class="search-container">
+          <span class="material-symbols-outlined">search</span>
+          <input type="text" id="search-input" placeholder="Search orders..." />
+        </div>
+
+        <div class="topbar-actions-container">
+          <button class="button-download" onclick="exportData()">
+            <span class="material-symbols-outlined">download</span>
+            Export
+          </button>
+          <span class="material-symbols-outlined">notifications</span>
+          <img src="Images/Profile Picture.jpg" alt="User" class="user-image">
+        </div>
+      </div>
+
+      <div class="stats-section-container">
+        <div class="stats-card-container green">
+          <p class="stats-title">Total Orders</p>
+          <p class="stats-value" id="stat-total">0</p>
+        </div>
+
+        <div class="stats-card-container orange">
+          <p class="stats-title">Pending Orders</p>
+          <p class="stats-value" id="stat-pending">0</p>
+        </div>
+
+        <div class="stats-card-container blue">
+          <p class="stats-title">Shipped</p>
+          <p class="stats-value" id="stat-shipped">0</p>
+        </div>
+
+        <div class="stats-card-container red">
+          <p class="stats-title">Cancelled</p>
+          <p class="stats-value" id="stat-cancelled">0</p>
+        </div>
+      </div>
+
+      <div class="orders-section-container">
+        <div class="orders-header-container">
+          <p class="orders-title">Recent Orders</p>
+          <p class="orders-subtitle">Overview of customer orders</p>
+        </div>
+
+        <div class="orders-list-container" id="orders-list">
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
